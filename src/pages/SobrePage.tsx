@@ -17,7 +17,7 @@ import { LogoGota } from '../components/LogoGota'
 import { Card } from '../components/Card'
 import { AvisoSimulado } from '../components/AvisoSimulado'
 
-const CRIADORAS = ['Elise', 'Lara', 'Maria Cecília', 'Celina', 'Stella']
+const CRIADORAS = ['Celina', 'Elise', 'Lara', 'Maria Cecília', 'Stella']
 const ESCOLA = 'Colégio Farias Brito Odilon Braveza'
 
 export function SobrePage() {
@@ -46,7 +46,7 @@ export function SobrePage() {
           ))}
         </div>
         <p className="text-xs text-slate-500">
-          7º ano 1 (turma olímpica) · {ESCOLA} · Fortaleza/CE
+          7º ano 1 · {ESCOLA} · Fortaleza/CE
         </p>
       </Card>
 
@@ -56,8 +56,8 @@ export function SobrePage() {
           <Sparkles size={18} className="text-marca" /> Nossa história
         </h2>
         <p className="text-sm leading-relaxed text-slate-700">
-          Somos um grupo de cinco estudantes do 7º ano 1, a turma olímpica do{' '}
-          {ESCOLA}, em Fortaleza. O Gota nasceu de uma vontade nossa: descobrir se
+          Somos um grupo de cinco estudantes do 7º ano 1 do {ESCOLA}, em
+          Fortaleza. O Gota nasceu de uma vontade nossa: descobrir se
           a água que a gente usa todos os dias é segura e conseguir avisar as
           pessoas próximas quando ela não estiver boa.
         </p>

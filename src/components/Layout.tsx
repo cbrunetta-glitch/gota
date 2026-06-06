@@ -1,7 +1,7 @@
 // Casca do app: cabeçalho com a marca + barra de navegação inferior fixa
 // (mobile-first). O conteúdo das rotas entra no <Outlet />.
 
-import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { Map, Bell, Trophy, User, Plus, Info } from 'lucide-react'
 import { useGotaStore } from '../store/useGotaStore'
 import { LogoGota } from './LogoGota'
@@ -15,9 +15,23 @@ const ITENS = [
 
 export function Layout() {
   const navigate = useNavigate()
+  const location = useLocation()
   const alertasNaoLidos = useGotaStore((s) =>
     s.alertas.filter((a) => !a.lido).length,
   )
+
+  // O ícone (i) abre a tela "Sobre"; se já estiver aberta, fecha (volta à tela
+  // anterior, ou ao início se a Sobre foi a primeira página carregada).
+  const naSobre = location.pathname === '/sobre'
+  function alternarSobre() {
+    if (!naSobre) {
+      navigate('/sobre')
+    } else if (location.key === 'default') {
+      navigate('/')
+    } else {
+      navigate(-1)
+    }
+  }
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50">
@@ -25,13 +39,16 @@ export function Layout() {
       <header className="sticky top-0 z-20 flex items-center border-b border-slate-200 bg-white px-4 py-2.5">
         <h1 className="sr-only">Gota: monitoramento de qualidade de água</h1>
         <LogoGota tamanho={34} />
-        <Link
-          to="/sobre"
-          aria-label="Sobre o projeto"
-          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-marca"
+        <button
+          onClick={alternarSobre}
+          aria-label={naSobre ? 'Fechar' : 'Sobre o projeto'}
+          aria-pressed={naSobre}
+          className={`ml-auto flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-slate-100 ${
+            naSobre ? 'bg-marca-claro text-marca' : 'text-slate-400 hover:text-marca'
+          }`}
         >
           <Info size={22} />
-        </Link>
+        </button>
       </header>
 
       {/* Conteúdo */}
