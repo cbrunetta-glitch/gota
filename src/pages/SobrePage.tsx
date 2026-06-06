@@ -5,7 +5,16 @@
 // dados reais (nomes, cidade, escola). Estão marcados para facilitar a edição.
 
 import { Link } from 'react-router-dom'
-import { ChevronLeft, Droplet, MapPin, Bell, Sparkles, Heart } from 'lucide-react'
+import {
+  ChevronLeft,
+  Droplet,
+  MapPin,
+  Bell,
+  Sparkles,
+  Heart,
+  Cpu,
+  ShieldAlert,
+} from 'lucide-react'
 import { LogoGota } from '../components/LogoGota'
 import { Card } from '../components/Card'
 import { AvisoSimulado } from '../components/AvisoSimulado'
@@ -72,6 +81,52 @@ export function SobrePage() {
             tratar a água em casa.
           </li>
         </ul>
+      </Card>
+
+      {/* Do protótipo ao sensor real */}
+      <Card className="space-y-2">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800">
+          <Cpu size={18} className="text-marca" /> E o sensor de verdade?
+        </h2>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Este app é um <strong>protótipo com dados simulados</strong> — ele mostra
+          toda a experiência sem precisar de equipamento. Mas e o sensor físico?
+        </p>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Hoje não existe um sensor barato “pronto” que já conversa com o app. O
+          que existe são <strong>módulos avulsos</strong> (compatíveis com placas
+          como Arduino/ESP32) e kits didáticos. Com uma placa <strong>ESP32</strong>{' '}
+          (que tem WiFi) e alguns módulos — turbidez, sólidos dissolvidos (TDS),
+          temperatura e, se o orçamento permitir, pH — dá para montar uma prova de
+          conceito, na faixa de <strong>R$300 a R$600</strong>.
+        </p>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Crianças de 12 anos conseguem montar? Sim, com a supervisão de um adulto
+          ou professor — é o tipo de projeto de robótica que escolas já fazem. A
+          montagem está ao alcance delas; a <strong>calibração</strong> (o pH exige
+          soluções-tampão) e a parte química pedem ajuda adulta, e a precisão deve
+          ser vista com expectativa modesta.
+        </p>
+      </Card>
+
+      {/* Aviso importante: limite do hardware */}
+      <Card className="space-y-2 border-amber-200 bg-amber-50">
+        <h3 className="flex items-center gap-2 font-bold text-amber-900">
+          <ShieldAlert size={18} className="text-amber-600" /> Um limite importante
+        </h3>
+        <p className="text-sm leading-relaxed text-amber-900">
+          Esses sensores de baixo custo medem turbidez, pH, sólidos dissolvidos e
+          temperatura — mas <strong>não detectam contaminação microbiológica</strong>{' '}
+          (como coliformes e <em>E. coli</em>), que é a principal ameaça à saúde
+          depois de enchentes ou canos rompidos. A água pode estar cristalina e,
+          mesmo assim, conter o micro-organismo que causa doença.
+        </p>
+        <p className="text-sm leading-relaxed text-amber-900">
+          Por isso o Gota é um <strong>instrumento de triagem e alerta precoce</strong>{' '}
+          (“a água mudou, fique atento”) — e <strong>não</strong> um certificador de
+          potabilidade. Em caso de dúvida, procure a vigilância sanitária ou um
+          laboratório.
+        </p>
       </Card>
 
       {/* Créditos */}
