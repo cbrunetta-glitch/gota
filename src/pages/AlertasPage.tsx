@@ -68,7 +68,7 @@ export function AlertasPage() {
             icone={<Waves size={16} />}
             onClick={() => {
               simularEvento('enchente')
-              setFeedback('Enchente simulada — alerta disparado para a região.')
+              setFeedback('Enchente simulada. O alerta foi disparado para a região.')
             }}
           >
             Enchente
@@ -78,7 +78,7 @@ export function AlertasPage() {
             icone={<Wrench size={16} />}
             onClick={() => {
               simularEvento('cano_rompido')
-              setFeedback('Cano rompido simulado — alerta disparado para a região.')
+              setFeedback('Cano rompido simulado. O alerta foi disparado para a região.')
             }}
           >
             Cano rompido

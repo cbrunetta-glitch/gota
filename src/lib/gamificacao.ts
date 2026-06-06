@@ -37,7 +37,7 @@ export const CATALOGO_SELOS: DefinicaoSelo[] = [
   {
     id: 'guardia',
     nome: 'Guardiã da Água',
-    descricao: 'Publicou 50 testes — referência na comunidade.',
+    descricao: 'Publicou 50 testes e virou referência na comunidade.',
     icone: 'Award',
     criterio: ({ totalTestes }) => totalTestes >= 50,
   },

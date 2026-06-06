@@ -27,7 +27,7 @@ export function gerarInsights(ponto: Ponto, dias: number | 'todos'): string[] {
 
   if (testes.length === 0) return ['Sem testes neste período.']
   if (testes.length === 1) {
-    return ['Apenas um teste no período — ainda sem tendência para comparar.']
+    return ['Apenas um teste no período, ainda sem tendência para comparar.']
   }
 
   const chuvas = datasDeChuva()
@@ -57,8 +57,8 @@ export function gerarInsights(ponto: Ponto, dias: number | 'todos'): string[] {
 
   if (quedasAposChuva > 0) {
     insights.push(
-      `${quedasAposChuva} dessas quedas ocorreram poucos dias após chuvas — ` +
-        'possível relação entre chuva e piora da água neste ponto.',
+      `${quedasAposChuva} dessas quedas aconteceram poucos dias após chuvas, ` +
+        'o que sugere uma relação entre a chuva e a piora da água neste ponto.',
     )
   }
 

@@ -22,7 +22,7 @@ const ORGAOS = [
   'Vigilância Sanitária de Fortaleza/CE',
   'Secretaria Municipal de Saúde de Fortaleza/CE',
   'Defesa Civil de Fortaleza/CE',
-  'CAGECE — Companhia de Água e Esgoto do Ceará',
+  'CAGECE (Companhia de Água e Esgoto do Ceará)',
 ]
 
 export function DenunciaPage() {
@@ -172,7 +172,7 @@ function RelatorioDenuncia({
     <Card className="space-y-3 text-sm">
       <div className="border-b border-slate-200 pb-2">
         <p className="font-bold text-slate-800">
-          Relatório de qualidade da água — Gota
+          Relatório de qualidade da água · Gota
         </p>
         {protocolo && (
           <p className="text-xs text-slate-500">

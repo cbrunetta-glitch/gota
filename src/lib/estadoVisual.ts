@@ -28,7 +28,7 @@ export const VISUAL_ESTADO: Record<Estado, VisualEstado> = {
   },
   amarelo: {
     rotulo: 'Atenção',
-    descricao: 'Algum parâmetro fora do ideal — atenção.',
+    descricao: 'Algum parâmetro fora do ideal, vale atenção.',
     emoji: '🟡',
     texto: 'text-agua-amarelo',
     fundo: 'bg-agua-amarelo-claro',
@@ -38,7 +38,7 @@ export const VISUAL_ESTADO: Record<Estado, VisualEstado> = {
   },
   vermelho: {
     rotulo: 'Imprópria',
-    descricao: 'Imprópria para consumo — risco à saúde.',
+    descricao: 'Imprópria para consumo, com risco à saúde.',
     emoji: '🔴',
     texto: 'text-agua-vermelho',
     fundo: 'bg-agua-vermelho-claro',

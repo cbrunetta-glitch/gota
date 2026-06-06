@@ -30,7 +30,7 @@ export const DICAS: Dica[] = [
       'Mantenha fervendo por pelo menos 1 minuto (3 minutos em altitudes elevadas).',
       'Deixe esfriar tampada e guarde em recipiente limpo e fechado.',
     ],
-    observacao: 'A fervura não remove turbidez nem produtos químicos — combine com filtragem se a água estiver suja.',
+    observacao: 'A fervura não remove turbidez nem produtos químicos. Por isso, combine com filtragem se a água estiver suja.',
     // Suspeita microbiológica é o caso clássico; em vermelho, sempre indicar.
     relevante: (p, estado) => temMicro(p) || estado === 'vermelho',
   },
@@ -45,14 +45,14 @@ export const DICAS: Dica[] = [
       'Misture bem e aguarde no mínimo 30 minutos antes de consumir.',
       'Confira sempre a concentração indicada no rótulo do produto.',
     ],
-    observacao: 'A dosagem varia com a concentração do produto — leia o rótulo. Na dúvida, prefira a fervura.',
+    observacao: 'A dosagem varia com a concentração do produto, então leia o rótulo. Na dúvida, prefira a fervura.',
     relevante: (p, estado) => temMicro(p) || estado === 'vermelho',
   },
   {
     id: 'filtro-pet',
     titulo: 'Filtro improvisado (garrafa PET)',
     icone: 'Filter',
-    resumo: 'Reduz turbidez e partículas — mas não desinfeta.',
+    resumo: 'Reduz turbidez e partículas, mas não desinfeta.',
     passos: [
       'Corte o fundo de uma garrafa PET e vire-a de cabeça para baixo.',
       'Monte as camadas, de baixo para cima: tecido/algodão, areia fina, areia grossa, carvão e cascalho.',
@@ -64,7 +64,7 @@ export const DICAS: Dica[] = [
   },
   {
     id: 'sodis',
-    titulo: 'SODIS — desinfecção solar',
+    titulo: 'SODIS (desinfecção solar)',
     icone: 'Sun',
     resumo: 'Sol forte desinfeta água transparente em garrafa PET.',
     passos: [
