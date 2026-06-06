@@ -1,8 +1,5 @@
 // Tela "Sobre o projeto": conta a história do Gota, a missão e dá os créditos da
-// identidade visual criada pelas fundadoras.
-//
-// PERSONALIZAR: os trechos entre colchetes [ ... ] são para preencher com os
-// dados reais (nomes, cidade, escola). Estão marcados para facilitar a edição.
+// identidade visual criada pelas estudantes.
 
 import { Link } from 'react-router-dom'
 import {
@@ -31,16 +28,35 @@ export function SobrePage() {
         <LogoGota tamanho={56} comTagline />
       </div>
 
+      {/* As criadoras */}
+      <Card className="space-y-3 text-center">
+        <h2 className="text-lg font-bold text-slate-800">As criadoras</h2>
+        <div className="flex flex-wrap justify-center gap-2">
+          {['Elise', 'Lara', 'Maria Cecília', 'Celina', 'Stella'].map((nome) => (
+            <span
+              key={nome}
+              className="rounded-full bg-marca-claro px-3 py-1 text-sm font-semibold text-marca-escuro"
+            >
+              {nome}
+            </span>
+          ))}
+        </div>
+        <p className="text-xs text-slate-500">
+          7º ano 1 (turma olímpica) · Colégio Farias Brito Braveza · Fortaleza/CE
+        </p>
+      </Card>
+
       {/* História */}
       <Card className="space-y-2">
         <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800">
           <Sparkles size={18} className="text-marca" /> Nossa história
         </h2>
         <p className="text-sm leading-relaxed text-slate-700">
-          O Gota nasceu de um <strong>projeto de empreendedorismo</strong> de duas
-          estudantes de 12 anos, [coloque aqui os nomes das fundadoras]. Tudo
-          começou com uma pergunta simples: como saber se a água que a gente usa
-          todos os dias é segura — e como avisar a comunidade quando não é?
+          O Gota nasceu de um <strong>projeto de empreendedorismo</strong> de um
+          grupo de cinco estudantes do <strong>7º ano 1 (turma olímpica)</strong>{' '}
+          do Colégio Farias Brito Braveza, em Fortaleza/CE. Tudo começou com uma
+          pergunta simples: como saber se a água que a gente usa todos os dias é
+          segura — e como avisar a comunidade quando não é?
         </p>
         <p className="text-sm leading-relaxed text-slate-700">
           A partir dessa ideia, elas imaginaram um aplicativo em que cada teste de
@@ -134,10 +150,7 @@ export function SobrePage() {
         <h2 className="text-lg font-bold text-slate-800">Identidade visual</h2>
         <p className="text-sm leading-relaxed text-slate-700">
           O nome <strong>Gota</strong>, o logo da gota com a onda e as cores azuis
-          foram criados pelas próprias fundadoras. ✏️💙
-        </p>
-        <p className="text-xs text-slate-500">
-          [opcional: cidade / escola / ano do projeto]
+          foram criados pelas próprias estudantes. ✏️💙
         </p>
       </Card>
 
