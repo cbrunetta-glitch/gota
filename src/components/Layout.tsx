@@ -23,7 +23,7 @@ export function Layout() {
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50">
       {/* Cabeçalho com a identidade visual da marca */}
       <header className="sticky top-0 z-20 flex items-center border-b border-slate-200 bg-white px-4 py-2.5">
-        <h1 className="sr-only">Gota — monitoramento de qualidade de água</h1>
+        <h1 className="sr-only">Gota: monitoramento de qualidade de água</h1>
         <LogoGota tamanho={34} />
       </header>
 

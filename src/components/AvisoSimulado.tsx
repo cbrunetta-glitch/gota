@@ -11,7 +11,7 @@ export function AvisoSimulado({ className }: { className?: string }) {
     >
       <Info size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
       <span>
-        Protótipo com dados simulados — não use para decisões reais sobre consumo
+        Protótipo com dados simulados. Não use para decisões reais sobre consumo
         de água.
       </span>
     </p>
