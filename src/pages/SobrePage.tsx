@@ -23,8 +23,8 @@ const ESCOLA = 'Colégio Farias Brito Odilon Braveza'
 export function SobrePage() {
   return (
     <div className="space-y-4 p-4">
-      <Link to="/perfil" className="inline-flex items-center gap-1 text-sm text-marca">
-        <ChevronLeft size={16} /> Perfil
+      <Link to="/" className="inline-flex items-center gap-1 text-sm text-marca">
+        <ChevronLeft size={16} /> Início
       </Link>
 
       {/* Logo em destaque */}

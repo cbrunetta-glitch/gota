@@ -2,8 +2,7 @@
 // botão de "resetar protótipo" (útil em demonstrações).
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { User, RotateCcw, Lock, Info, ChevronRight } from 'lucide-react'
+import { User, RotateCcw, Lock } from 'lucide-react'
 import { useGotaStore } from '../store/useGotaStore'
 import { proximosSelos } from '../lib/gamificacao'
 import { formatarData } from '../lib/formato'
@@ -86,22 +85,6 @@ export function PerfilPage() {
           </div>
         </section>
       )}
-
-      {/* Sobre o projeto */}
-      <Link to="/sobre" className="block">
-        <Card className="flex items-center gap-3 transition hover:border-marca">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-marca-claro text-marca">
-            <Info size={20} />
-          </span>
-          <div className="flex-1">
-            <p className="font-bold text-slate-800">Sobre o projeto</p>
-            <p className="text-xs text-slate-500">
-              A história do Gota e de quem criou
-            </p>
-          </div>
-          <ChevronRight size={20} className="text-slate-400" />
-        </Card>
-      </Link>
 
       {/* Resetar protótipo */}
       <Card className="space-y-2">
