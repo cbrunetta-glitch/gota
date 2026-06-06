@@ -1,0 +1,92 @@
+// Tela "Sobre o projeto": conta a história do Gota, a missão e dá os créditos da
+// identidade visual criada pelas fundadoras.
+//
+// PERSONALIZAR: os trechos entre colchetes [ ... ] são para preencher com os
+// dados reais (nomes, cidade, escola). Estão marcados para facilitar a edição.
+
+import { Link } from 'react-router-dom'
+import { ChevronLeft, Droplet, MapPin, Bell, Sparkles, Heart } from 'lucide-react'
+import { LogoGota } from '../components/LogoGota'
+import { Card } from '../components/Card'
+import { AvisoSimulado } from '../components/AvisoSimulado'
+
+export function SobrePage() {
+  return (
+    <div className="space-y-4 p-4">
+      <Link to="/perfil" className="inline-flex items-center gap-1 text-sm text-marca">
+        <ChevronLeft size={16} /> Perfil
+      </Link>
+
+      {/* Logo em destaque */}
+      <div className="flex flex-col items-center gap-2 py-4 text-center">
+        <LogoGota tamanho={56} comTagline />
+      </div>
+
+      {/* História */}
+      <Card className="space-y-2">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800">
+          <Sparkles size={18} className="text-marca" /> Nossa história
+        </h2>
+        <p className="text-sm leading-relaxed text-slate-700">
+          O Gota nasceu de um <strong>projeto de empreendedorismo</strong> de duas
+          estudantes de 12 anos, [coloque aqui os nomes das fundadoras]. Tudo
+          começou com uma pergunta simples: como saber se a água que a gente usa
+          todos os dias é segura — e como avisar a comunidade quando não é?
+        </p>
+        <p className="text-sm leading-relaxed text-slate-700">
+          A partir dessa ideia, elas imaginaram um aplicativo em que cada teste de
+          água vira um ponto no mapa do bairro, ajudando vizinhos, escolas e a
+          cidade inteira a cuidar da água juntos.
+        </p>
+      </Card>
+
+      {/* Missão */}
+      <Card className="space-y-2">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-800">
+          <Heart size={18} className="text-agua-vermelho" /> Por que água?
+        </h2>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Água de qualidade é essencial para a saúde, mas nem todo mundo tem como
+          testar a sua. O Gota quer tornar isso simples e coletivo: quanto mais
+          pessoas testam e compartilham, mais clara fica a situação da água em
+          cada região — e mais rápido a comunidade reage a um problema.
+        </p>
+      </Card>
+
+      {/* Como funciona */}
+      <Card className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-800">Como funciona</h2>
+        <ul className="space-y-2 text-sm text-slate-700">
+          <li className="flex items-start gap-2">
+            <Droplet size={18} className="mt-0.5 shrink-0 text-marca" />
+            Você testa a água com o sensor e o app classifica em verde, amarelo ou
+            vermelho.
+          </li>
+          <li className="flex items-start gap-2">
+            <MapPin size={18} className="mt-0.5 shrink-0 text-marca" />
+            O resultado vira um marcador colorido no mapa da comunidade.
+          </li>
+          <li className="flex items-start gap-2">
+            <Bell size={18} className="mt-0.5 shrink-0 text-marca" />
+            Se a qualidade cai, o app alerta quem está na região e ensina como
+            tratar a água em casa.
+          </li>
+        </ul>
+      </Card>
+
+      {/* Créditos */}
+      <Card className="space-y-2 bg-marca-claro/50">
+        <h2 className="text-lg font-bold text-slate-800">Identidade visual</h2>
+        <p className="text-sm leading-relaxed text-slate-700">
+          O nome <strong>Gota</strong>, o logo da gota com a onda e as cores azuis
+          foram criados pelas próprias fundadoras. ✏️💙
+        </p>
+        <p className="text-xs text-slate-500">
+          [opcional: cidade / escola / ano do projeto]
+        </p>
+      </Card>
+
+      <AvisoSimulado />
+    </div>
+  )
+}

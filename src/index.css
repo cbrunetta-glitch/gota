@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos globais do protótipo "Gota". Mobile-first, alto contraste,
+   legível ao sol. O resto da estilização fica nos componentes via Tailwind. */
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* O mapa do Leaflet precisa de altura explícita no contêiner. */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+
+/* Animação simples da gota durante a leitura do sensor. */
+@keyframes pulso-gota {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.55;
+  }
+}
+
+.animate-pulso-gota {
+  animation: pulso-gota 1.2s ease-in-out infinite;
+}
+
+/* Entrada suave (fade + leve subida) — usada na splash. */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surgir {
+  animation: surgir 0.6s ease-out both;
+}
+
+/* Pontinhos de "carregando" da splash. */
+@keyframes ponto-pulo {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-ponto {
+  animation: ponto-pulo 1.4s ease-in-out infinite;
+}
+
+/* Impressão (ex.: relatório de denúncia): esconde navegação e controles. */
+@media print {
+  header,
+  nav,
+  button {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
